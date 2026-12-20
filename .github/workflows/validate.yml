@@ -1,0 +1,42 @@
+name: Validate UE1 SDK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify SDK files and notices
+        run: python ci/verify.py
+
+  compile:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: sdk
+          persist-credentials: false
+      - name: Check out private VC6 toolchain
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ github.repository_owner }}/VC6-SP6
+          ref: d5d2ba92c4b57f5b5737af066cc3887eaa8d9501
+          token: ${{ secrets.VC6_READ_TOKEN }}
+          path: vc6
+          persist-credentials: false
+      - name: Compile and link both engine probes
+        shell: cmd
+        run: call sdk\ci\test.cmd vc6
