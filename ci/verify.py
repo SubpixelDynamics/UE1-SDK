@@ -3,7 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-directories = ['Unreal226', 'UT432', 'DirectX', 'notices']
+directories = ['Unreal225', 'Unreal226', 'UT432', 'DirectX', 'notices']
 expected = {}
 for line in (root / "files.sha256").read_text(encoding="ascii").splitlines():
     digest, name = line.split("  ", 1)

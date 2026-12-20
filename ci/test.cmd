@@ -10,6 +10,11 @@ python "%~dp0verify.py" || exit /b 1
 for %%I in ("%~dp0..") do set "SDK=%%~fI"
 if not exist "%SDK%\build" mkdir "%SDK%\build" || exit /b 1
 pushd "%SDK%\build" || exit /b 1
+rem UnRender.h includes the adjacent UnRenDev.h. Search the 225f pair first.
+cl /nologo /LD /MD /GX /O2 /Zp4 /vd0 /DWIN32 /DNDEBUG /D_WINDOWS /DUNICODE /D_UNICODE /DThisPackage=SDKProbe /DPROBE225 ^
+    /I"%SDK%\Unreal225\Engine\Inc" /I"%SDK%\Unreal226\Core\Inc" /I"%SDK%\Unreal226\Engine\Inc" /I"%SDK%\DirectX" ^
+    "%~dp0smoke.cpp" "%SDK%\Unreal226\Core\Lib\Core.lib" "%SDK%\Unreal225\Engine\Lib\Engine.lib" ^
+    /FeUnreal225.dll /link /machine:I386 || goto fail
 for %%G in (Unreal226 UT432) do (
     cl /nologo /LD /MD /GX /O2 /Zp4 /vd0 /DWIN32 /DNDEBUG /D_WINDOWS /DUNICODE /D_UNICODE /DThisPackage=SDKProbe ^
         /I"%SDK%\%%G\Core\Inc" /I"%SDK%\%%G\Engine\Inc" /I"%SDK%\DirectX" ^
