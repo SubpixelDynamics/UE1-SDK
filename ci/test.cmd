@@ -21,7 +21,24 @@ for %%G in (Unreal226 UT432) do (
         "%~dp0smoke.cpp" "%SDK%\%%G\Core\Lib\Core.lib" "%SDK%\%%G\Engine\Lib\Engine.lib" ^
         /Fe%%G.dll /link /machine:I386 || goto fail
 )
+rem Probe the original Win32 packages. Modern and VS2008 variants require separate toolchains.
+for %%S in (Archive Hanfling Upstream) do (
+    for /D %%G in ("%SDK%\SDKs\%%S\*") do call :probe "%%~fG" "%%S-%%~nxG" || goto fail
+)
 popd
+exit /b 0
+
+:probe
+setlocal
+set "CHARSET=/DUNICODE /D_UNICODE"
+set "EXTRA="
+if "%~2"=="Hanfling-KlingonHonorGuard-1.1" set "CHARSET="
+rem The original Gold archive omits ULevelSummary.h.
+if "%~2"=="Archive-UnrealGold-226" set EXTRA=/I"%SDK%\Unreal226\Engine\Inc"
+cl /nologo /LD /MD /GX /O2 /Zp4 /vd0 /DWIN32 /DNDEBUG /D_WINDOWS %CHARSET% /DThisPackage=SDKProbe ^
+    /I"%~1\Core\Inc" /I"%~1\Engine\Inc" /I"%SDK%\DirectX" %EXTRA% ^
+    "%~dp0smoke.cpp" "%~1\Core\Lib\Core.lib" "%~1\Engine\Lib\Engine.lib" ^
+    /Fe"%~2.dll" /link /machine:I386 || exit /b 1
 exit /b 0
 :fail
 popd

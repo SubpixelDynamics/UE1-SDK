@@ -1,0 +1,24 @@
+
+These are Headers/Libs for X-Com Enforcer 1.0, to enabled C++ programming for this Game.
+
+They headers are based on OpenUT, ut432pubsrc, UnrealGoldPubSrc DeusExSDK and ut436-opengldrv-src-090602.
+The Libs were created with dumpbin/lib.
+
+Contents:
+Core			Headers/Libs for Core.dll
+Engine			Headers/Libs for Engine.dll
+Window			Headers/Libs for Window.dll
+WinDrv			Headers/Libs for WinDrv.dll
+ParticleSystems		Headers/Libs for ParticleSystems.dll
+Enforcer		Headers/Libs for Enforcer.dll
+DirectX7		Headers/Libs needed for D3DDrv
+D3DDrv			D3DDrv out of ut432pubsrc with minor changes
+OpenGLDrv		OpenGLDrv out of ut436-opengldrv-src-090602 with minor changes
+SamplePackage		Sample for packages out of ut432pubsrc
+SampleNativePackage	Sample for native packages out of ut432pubsrc
+Launch			Launcher based on UnrealGoldPubSrc with minor changes
+UCC			UCC out of ut432pubsrc with minor changes
+
+10/2016 by Sebastian Kaufel
+
+Visit http://coding.hanfling.de/launch/

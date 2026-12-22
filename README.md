@@ -1,6 +1,35 @@
 # UE1 SDK
 
-Private development dependencies for Unreal 225f, Unreal Gold 226 and Unreal Tournament 432.
+Private CI dependencies for Unreal Engine 1 native renderers.
+See the [version and source index](SDKs/INDEX.md) for 34 SDK variants,
+source revisions, original package names and SHA-256 digests.
+
+## Choosing a dependency
+
+Use `SDKs/<collection>/<game>-<version>` as the include and library root.
+For example, `SDKs/Archive/DeusEx-1112f` supplies `Core/Inc`, `Engine/Inc`,
+`Core/Lib/Core.lib` and `Engine/Lib/Engine.lib`. Keep those four paths
+within a single variant. OldUnreal 227k-15 adds an architecture directory
+under each Lib directory, such as `Core/Lib/x86`.
+
+| Collection | Contents |
+| --- | --- |
+| Archive | Historical packages from the mirror's original ZIPs |
+| Hanfling | Rune 1.00 and four game-specific header and library packages |
+| Upstream | Four snapshots from the UE1-sdks `official` branch |
+| VS2008 | Modified Core and Engine sets from the historical mirror |
+| Modern | Compiler adaptations from UE1-sdks, including experimental DS9 support |
+| OldUnreal | Windows 227k build 15 SDK |
+
+Versions identify packages. A suffix of `5020fc3` identifies a source
+revision where the game build is uncertain. Even matching renderer headers
+can have different import libraries, as in Harry Potter 1 and 2.
+The snapshots retain native headers, inline includes, library files,
+module definitions and accompanying notes. Deus Ex loose libraries are
+grouped by module. The collection excludes game installations and SDK ZIPs.
+
+## Existing CIFDrv targets
+
 Checkout directly into the renderer's SDK directory. Its response files expect
 Unreal226 and UT432 to contain Core and Engine, with Inc and Lib under each.
 Unreal225 supplies the 225f render device declaration and Engine import
@@ -18,8 +47,12 @@ python ci\verify.py
 call ci\test.cmd ..\VC6-SP6
 ```
 
-The test checks both manifests and compiles three x86 DLLs. Each imports a Core
-and an Engine symbol. The DLLs are link tests only and are never loaded.
+The test checks both manifests and compiles 17 x86 DLLs covering the three
+existing targets plus Archive, Hanfling and Upstream. Klingon Honor Guard
+uses ANSI. Archive/UnrealGold-226 uses the existing Unreal226 headers as a
+fallback for the missing ULevelSummary.h. Each DLL references Core and
+Engine symbols and is never loaded. These checks establish linkability only.
+The other collections receive file verification only.
 
 ## GitHub Actions
 
@@ -35,7 +68,7 @@ artifacts or cache dependencies. Pin consuming projects to a reviewed commit.
 
 ## Provenance
 
-The payload matches the SDK tree used by CIFDrv 2.3.21. The source archives
+The original top-level dependencies match the SDK tree used by CIFDrv 2.3.21. The source archives
 match [the historical mirror](https://github.com/kosumosu/unreal-headers-and-libs/tree/b6a8396b130c529a2902a256a007de2b789e3f93/_origSource).
 The SHA-256 digests below identify the input ZIPs, which are excluded here.
 
